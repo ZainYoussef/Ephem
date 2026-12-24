@@ -4,6 +4,7 @@ mod app_state;
 mod cli;
 mod icon;
 mod ipc_win;
+mod self_test;
 mod tray;
 mod viewer;
 mod viewer_rules;
@@ -73,9 +74,13 @@ struct Cli {
     #[arg(long)]
     hide_unresolved: bool,
 
-    /// Launch safe %TEMP% self-test simulator
+    /// Run built-in safe %TEMP% self-test simulator (offline loopback only)
     #[arg(long)]
     self_test: bool,
+
+    /// Internal silent worker flag spawned by the daemon UI/tray button
+    #[arg(long, hide = true)]
+    self_test_worker: bool,
 }
 
 fn main() {
@@ -103,8 +108,8 @@ fn main() {
     if let Some(replay_path) = &args.replay {
         std::process::exit(cli::run_replay(replay_path));
     }
-    if args.self_test {
-        std::process::exit(launch_self_test());
+    if args.self_test || args.self_test_worker {
+        std::process::exit(self_test::run_self_test());
     }
 
     // Remote viewer child process: NO ETW, NO WFP, NO tray, NO single-instance mutex.
@@ -1279,42 +1284,61 @@ fn run_headless_daemon_mode(
                 }
             }
             Ok(UiCommand::LaunchSelfTest) => {
+                let has_matcher = {
+                    let cfg = shared.config.lock();
+                    cfg.agents.iter().any(|a| {
+                        let exe_ok = a
+                            .exe
+                            .iter()
+                            .any(|e| e.eq_ignore_ascii_case("ephem.exe"));
+                        let cmd_ok = a.cmdline_contains.is_empty()
+                            || a.cmdline_contains
+                                .iter()
+                                .any(|c| "--self-test-worker".contains(&c.to_lowercase()));
+                        exe_ok && cmd_ok
+                    })
+                };
+                if !has_matcher {
+                    shared.set_banner(
+                        "No 'Ephem Self-Test' matcher found in active rules.toml — add exe=[\"ephem.exe\"], cmdline_contains=[\"--self-test\"] to see rows.",
+                        true,
+                    );
+                }
                 let st_shared = Arc::clone(&shared);
                 let _ = std::thread::spawn(move || {
-                    match resolve_self_test_script() {
-                        Some(script_path) => {
-                            st_shared.set_banner(
-                                format!("Running self-test: {}", script_path.display()),
-                                false,
-                            );
-                            match std::process::Command::new("python")
-                                .arg(&script_path)
-                                .status()
-                            {
-                                Ok(st) if st.success() => {
-                                    st_shared.set_banner("Self-test completed (exit 0).", false);
-                                }
-                                Ok(st) => {
-                                    st_shared.set_banner(
-                                        format!(
-                                            "Self-test exited with code {} ({})",
-                                            st.code().unwrap_or(-1),
-                                            script_path.display()
-                                        ),
-                                        true,
-                                    );
-                                }
-                                Err(e) => {
-                                    st_shared.set_banner(
-                                        format!("Failed to launch python for self-test: {e}"),
-                                        true,
-                                    );
-                                }
+                    let Ok(exe) = std::env::current_exe() else {
+                        st_shared.set_banner("Failed to locate ephem.exe for self-test.", true);
+                        return;
+                    };
+                    if has_matcher {
+                        st_shared.set_banner("Running built-in safe self-test...", false);
+                    }
+                    let mut cmd = std::process::Command::new(&exe);
+                    cmd.arg("--self-test-worker");
+                    #[cfg(windows)]
+                    {
+                        use std::os::windows::process::CommandExt;
+                        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+                        cmd.creation_flags(CREATE_NO_WINDOW);
+                    }
+                    match cmd.status() {
+                        Ok(st) if st.success() => {
+                            if has_matcher {
+                                st_shared.set_banner("Self-test completed (exit 0).", false);
                             }
                         }
-                        None => {
+                        Ok(st) => {
                             st_shared.set_banner(
-                                "Self-test script not found (expected scripts\\self_test_agent.py next to ephem.exe or in repo root).",
+                                format!(
+                                    "Self-test exited with code {}.",
+                                    st.code().unwrap_or(-1)
+                                ),
+                                true,
+                            );
+                        }
+                        Err(e) => {
+                            st_shared.set_banner(
+                                format!("Failed to launch built-in self-test: {e}"),
                                 true,
                             );
                         }
@@ -1400,40 +1424,6 @@ fn run_headless_daemon_mode(
     viewer_sup.lock().shutdown_child();
     shutdown.shutdown_once();
     0
-}
-
-fn resolve_self_test_script() -> Option<PathBuf> {
-    let cwd_candidate = PathBuf::from("scripts").join("self_test_agent.py");
-    if cwd_candidate.exists() {
-        return Some(cwd_candidate);
-    }
-    if let Ok(exe) = std::env::current_exe() {
-        let mut dir = exe.parent();
-        for _ in 0..4 {
-            let Some(d) = dir else { break };
-            let candidate = d.join("scripts").join("self_test_agent.py");
-            if candidate.exists() {
-                return Some(candidate);
-            }
-            dir = d.parent();
-        }
-    }
-    None
-}
-
-fn launch_self_test() -> i32 {
-    let Some(script) = resolve_self_test_script() else {
-        eprintln!("Could not locate scripts/self_test_agent.py");
-        return 2;
-    };
-    println!("Launching safe %TEMP% self-test simulator ({})...", script.display());
-    match std::process::Command::new("python").arg(&script).status() {
-        Ok(st) => st.code().unwrap_or(0),
-        Err(e) => {
-            eprintln!("Failed to launch python {}: {e}", script.display());
-            1
-        }
-    }
 }
 
 fn resolve_rules_path(explicit: Option<&std::path::Path>) -> Option<PathBuf> {

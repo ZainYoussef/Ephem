@@ -45,7 +45,7 @@ flowchart LR
 
 ## Quick Start
 
-1. **Download:** Grab `ephem.exe` (and optional `rules.toml`) from the **[Latest Release](https://github.com/ZainYoussef/Ephem/releases/latest)**. For the safe self-test, also keep `scripts/self_test_agent.py` alongside the repo or release folder.
+1. **Download:** Grab `ephem.exe` (and optional `rules.toml`) from the **[Latest Release](https://github.com/ZainYoussef/Ephem/releases/latest)**. No installer required.
 2. **Launch:** Run `ephem.exe` and accept the UAC prompt (Administrator is required for live ETW and WFP).
    - Default launch opens the **Timeline** viewer immediately.
    - Start hidden in the system tray with `.\ephem.exe --tray` (alias: `--minimized`).
@@ -106,13 +106,13 @@ Continuous export flushes and syncs on `Critical` alerts. Redaction is pattern-b
 
 ## Safe Self-Test & CLI
 
-Test tracking and alerts safely in a temporary `%TEMP%` sandbox using `scripts/self_test_agent.py` (requires `python` in `PATH`):
+Ephem includes a **built-in Rust self-test** (offline `127.0.0.1` loopback + temporary `%TEMP%` sandbox). Trigger it from **Run Safe Self-Test** in the viewer/tray or directly from a terminal *(manifested release builds prompt UAC)*:
 
 ```powershell
 .\ephem.exe --self-test
-# or directly:
-python .\scripts\self_test_agent.py
 ```
+
+> **Note:** The default `Ephem Self-Test` matcher checks `exe = ["ephem.exe"]` with `cmdline_contains = ["--self-test"]`. If you rename `ephem.exe`, update that matcher in `rules.toml`. Because Ephem refuses to freeze, kill, or WFP-block its own executable path, the built-in self-test verifies **telemetry and alerts**.
 
 Common flags:
 
@@ -170,6 +170,10 @@ cargo run -p agent-ui --features no-manifest -- --validate-rules --rules rules.t
 # Headless CLI tracer attached to PowerShell
 cargo run -p agent-ui --features "console,no-manifest" -- --cli --rules rules.toml
 ```
+
+### Dev / QA Helpers
+
+`scripts/self_test_agent.py` (and `.ps1`) remain in the repo strictly for developer testing of **Freeze / Resume / Kill Tree**, `--spawn-storm`, and **WFP network cut / restore** against a disposable `python.exe` process.
 
 ## License
 

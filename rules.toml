@@ -50,6 +50,12 @@ exe = ["agy.exe", "Antigravity IDE.exe"]
 exclude_cmdline_contains = ["crashpad", "--type=utility", "--type=gpu-process", "--type=renderer"]
 track_descendants = true
 
+[[agents]]
+name = "Ephem Self-Test"
+exe = ["ephem.exe"]
+cmdline_contains = ["--self-test"]
+track_descendants = true
+
 # Optional: uncomment if you want to monitor PowerShell-wrapped agent sessions
 # [[agents]]
 # name = "PowerShell Agent Runner"
