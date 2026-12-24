@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Ephem Logo">
+  <defs>
+    <!-- Dual-tone gradients matching crates/agent-ui/src/icon.rs -->
+    <linearGradient id="shield-left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#1C7ED6" />
+    </linearGradient>
+    <linearGradient id="shield-right" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1676C6" />
+      <stop offset="100%" stop-color="#0F4094" />
+    </linearGradient>
+    <linearGradient id="badge-green" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#19B854" />
+      <stop offset="100%" stop-color="#138A3E" />
+    </linearGradient>
+
+    <!-- Classic icon.rs proportions with subtly softened top & bottom corners -->
+    <clipPath id="shield-clip">
+      <path d="M 110 13
+               Q 70 13, 30 26
+               Q 23 28.5, 23 36
+               L 23 111
+               C 23 158, 56 196, 101 220
+               Q 110 225, 119 220
+               C 164 196, 197 158, 197 111
+               L 197 36
+               Q 197 28.5, 190 26
+               Q 150 13, 110 13 Z" />
+    </clipPath>
+
+    <!-- Transparent cutout ring around bottom-right badge (works cleanly on Light & Dark themes) -->
+    <mask id="badge-cutout">
+      <rect x="0" y="0" width="256" height="256" fill="#FFFFFF" />
+      <circle cx="182" cy="182" r="71.5" fill="#000000" />
+    </mask>
+  </defs>
+
+  <!-- Dual-tone shield with transparent cutout ring -->
+  <g mask="url(#badge-cutout)" clip-path="url(#shield-clip)">
+    <rect x="0" y="0" width="110" height="256" fill="url(#shield-left)" />
+    <rect x="110" y="0" width="146" height="256" fill="url(#shield-right)" />
+  </g>
+
+  <!-- Emerald circular status badge + crisp white checkmark -->
+  <circle cx="182" cy="182" r="61.5" fill="url(#badge-green)" />
+  <path d="M 155 183 L 175 203 L 210 162"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="17"
+        stroke-linecap="round"
+        stroke-linejoin="round" />
+</svg>

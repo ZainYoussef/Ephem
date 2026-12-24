@@ -13,7 +13,20 @@ fn main() {
                 "cargo:rustc-link-arg-bins=/MANIFESTINPUT:{}",
                 manifest_path.display()
             );
+
+            // Embed icon-only resource (do NOT set a manifest here to avoid CVT1100 duplicate RT_MANIFEST).
+            let icon_path = std::path::Path::new(&manifest_dir)
+                .join("..")
+                .join("..")
+                .join("assets")
+                .join("ephem.ico");
+            if icon_path.exists() {
+                println!("cargo:rerun-if-changed={}", icon_path.display());
+                let mut res = winresource::WindowsResource::new();
+                res.set_icon(&icon_path.to_string_lossy());
+                res.compile()
+                    .expect("failed to compile Windows icon resource for ephem.exe");
+            }
         }
     }
 }
-

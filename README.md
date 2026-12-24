@@ -1,13 +1,30 @@
-# Ephem
+<p align="center">
+  <img src="assets/logo.svg" width="96" height="96" alt="Ephem Logo" />
+</p>
 
-**Windows AI Agent Monitor, Auditor & Panic Switch.**  
-See what AI coding agents (Claude Code, Codex, Aider, Antigravity, custom Python/Node agents) actually do on your machine—process trees, file reads/writes/deletes, network connections—and freeze, kill, or isolate them in one click.
+<h1 align="center">Ephem</h1>
 
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?logo=windows)](https://github.com/ZainYoussef/Ephem/releases/latest)
-[![Rust](https://img.shields.io/badge/built%20with-Rust-orange?logo=rust)](Cargo.toml)
-[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](Cargo.toml)
+<p align="center">
+  <strong>English</strong> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a>
+</p>
 
-**[⬇ Download Latest Release (`ephem.exe`)](https://github.com/ZainYoussef/Ephem/releases/latest)** · **No installer required** · Run as Administrator · `v0.1`
+<p align="center">
+  <strong>Windows AI Agent Monitor, Auditor &amp; Panic Switch.</strong><br />
+  See what AI coding agents (Claude Code, Codex, Aider, Antigravity, custom Python/Node agents) actually do on your machine—process trees, file reads/writes/deletes, network connections—and freeze, kill, or isolate them in one click.
+</p>
+
+<p align="center">
+  <a href="https://github.com/ZainYoussef/Ephem/releases/latest"><img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?logo=windows" alt="Platform" /></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/built%20with-Rust-orange?logo=rust" alt="Rust" /></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License" /></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/ZainYoussef/Ephem/releases/latest">⬇ Download Latest Release (<code>ephem.exe</code>)</a></strong> · No installer required · Run as Administrator · <code>v0.1</code>
+</p>
 
 > **Scope:** Ephem is a user-space monitor and response tool built on ETW and dynamic WFP—not a kernel minifilter, antivirus/EDR, or TLS proxy. It observes events after Windows emits them and lets you stop follow-up damage fast.
 
