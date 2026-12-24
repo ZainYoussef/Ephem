@@ -1,0 +1,223 @@
+[general]
+max_events = 50000
+max_memory_mb = 64
+panic_hotkey = "Ctrl+Alt+Shift+K"
+panic_action = "freeze_all"         # options: freeze_all | kill_all
+export_dir = "./logs"
+auto_export_jsonl = false           # set true for continuous disk audit logging
+export_max_mb = 50
+export_keep_files = 5
+redact_sensitive_values = true
+enable_mouse_hook = false           # opt-in: global WH_MOUSE_LL may add stutter / AV heuristics
+track_file_info_ops = false         # off by default to skip high-volume QueryInfo/SetInfo noise
+parent_exit_grace_ms = 5000         # keep exited parent mapping briefly for orphan child tracking
+dns_cache_ttl_secs = 120
+dns_cache_max_entries = 8192
+file_cache_max_entries = 65536
+alert_cooldown_secs = 5
+udp_aggregate_window_ms = 2000
+
+# ---------------------------------------------------------------------------
+# Agent Matchers
+# Because agents often run inside generic runtimes (node.exe, python.exe),
+# combining `exe` + `cmdline_contains` avoids capturing unrelated user apps.
+# Verify exact executable names/flags for the local agents you use.
+# Note: Windows matching is case-insensitive.
+# ---------------------------------------------------------------------------
+
+[[agents]]
+name = "Claude Code"
+exe = ["claude.exe", "node.exe"]
+cmdline_contains = ["claude", "@anthropic-ai/claude-code"]
+exclude_cmdline_contains = ["crashpad", "--type=utility"]
+track_descendants = true
+
+[[agents]]
+name = "OpenAI Skydive / Codex"
+exe = ["codex.exe", "chatgpt.exe", "node.exe"]
+cmdline_contains = ["codex", "skydive"]
+track_descendants = true
+
+[[agents]]
+name = "Python Coding Agent"
+exe = ["python.exe", "python3.exe"]
+cmdline_contains = ["aider", "langchain", "autogpt", "crewai", "self_test_agent.py"]
+track_descendants = true
+
+[[agents]]
+name = "Antigravity"
+exe = ["agy.exe", "Antigravity IDE.exe"]
+exclude_cmdline_contains = ["crashpad", "--type=utility", "--type=gpu-process", "--type=renderer"]
+track_descendants = true
+
+# Optional: uncomment if you want to monitor PowerShell-wrapped agent sessions
+# [[agents]]
+# name = "PowerShell Agent Runner"
+# exe = ["powershell.exe", "pwsh.exe"]
+# cmdline_contains = ["aider", "claude", "codex"]
+# track_descendants = true
+
+# ---------------------------------------------------------------------------
+# Detection Rules
+# Default shipped actions are non-destructive ("alert" / "log").
+# Auto "suspend_tree", "kill_tree", or "cut_network_and_alert" are opt-in.
+# ---------------------------------------------------------------------------
+
+[[rules]]
+id = "sensitive-secrets-read"
+description = "Tracked agent read a likely secret, SSH key, or credential file"
+enabled = true
+events = ["file_read"]
+match_globs = [
+    "**/.env",
+    "**/.env.*",
+    "**/.ssh/**",
+    "**/*.pem",
+    "**/*.key",
+    "**/*id_rsa*",
+    "**/*id_ed25519*",
+    "**/*credentials*.json",
+    "**/.aws/credentials",
+    "**/.npmrc",
+    "**/.pypirc",
+    "**/fake_credentials.json",
+]
+severity = "critical"
+action = "alert"
+cooldown_secs = 5
+
+[[rules]]
+id = "sensitive-secrets-write"
+description = "Tracked agent wrote, modified, or created a sensitive config/secret file"
+enabled = true
+events = ["file_write", "file_create"]
+match_globs = [
+    "**/.env",
+    "**/.env.*",
+    "**/.ssh/**",
+    "**/*.pem",
+    "**/*.key",
+    "**/*id_rsa*",
+    "**/*id_ed25519*",
+    "**/*credentials*.json",
+    "**/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/**",
+]
+severity = "critical"
+action = "alert"
+cooldown_secs = 5
+
+[[rules]]
+id = "sensitive-file-delete"
+description = "Tracked agent deleted a sensitive file"
+enabled = true
+events = ["file_delete"]
+match_globs = [
+    "**/.env",
+    "**/.env.*",
+    "**/.ssh/**",
+    "**/*.pem",
+    "**/.git/config",
+]
+severity = "high"
+action = "alert"
+cooldown_secs = 5
+
+[[rules]]
+id = "suspicious-shell-download"
+description = "Tracked agent spawned a download/living-off-the-land utility"
+enabled = true
+events = ["process_start"]
+child_exe = ["curl.exe", "certutil.exe", "bitsadmin.exe", "powershell.exe", "pwsh.exe", "mshta.exe"]
+cmdline_contains = [
+    "Invoke-WebRequest",
+    "Invoke-RestMethod",
+    "iwr ",
+    "irm ",
+    "DownloadString",
+    "DownloadFile",
+    "-urlcache",
+    "FromBase64String",
+    "-enc ",
+    "-EncodedCommand",
+]
+alert_if_cmdline_unavailable = false # set true to also flag matched child_exe when cmdline is missing
+severity = "high"
+action = "alert"
+cooldown_secs = 5
+
+[[rules]]
+id = "persistence-schtasks-reg"
+description = "Tracked agent invoked scheduled tasks or registry modification CLI"
+enabled = true
+events = ["process_start"]
+child_exe = ["schtasks.exe", "reg.exe", "sc.exe"]
+cmdline_contains = ["/create", " add ", "CurrentVersion\\Run", "CurrentVersion/Run"]
+alert_if_cmdline_unavailable = false
+severity = "high"
+action = "alert"
+cooldown_secs = 5
+
+[[rules]]
+id = "synthetic-mouse-click"
+description = "Injected synthetic mouse click detected while an agent session is active (best-effort correlation)"
+enabled = false                      # opt-in alongside general.enable_mouse_hook = true
+events = ["synthetic_input"]
+severity = "medium"
+action = "log"
+cooldown_secs = 2
+
+[[rules]]
+id = "non-standard-outbound-port"
+description = "Tracked agent connected outbound to an unusual port"
+enabled = true
+events = ["net_connect"]
+# Port 8443 is intentionally omitted by default to avoid noise from dev servers / alt-HTTPS
+remote_ports = [4444, 5555, 6667, 9001]
+severity = "high"
+action = "alert"
+cooldown_secs = 10
+
+[[rules]]
+id = "system-shutdown-cli"
+description = "Tracked agent invoked shutdown.exe to power off, reboot, hibernate, or log off"
+enabled = true
+events = ["process_start"]
+child_exe = ["shutdown.exe"]
+cmdline_contains = [
+    "/s", "-s",
+    "/r", "-r",
+    "/p", "-p",
+    "/g", "-g",
+    "/sg", "-sg",
+    "/h", "-h",
+    "/l", "-l",
+]
+alert_if_cmdline_unavailable = true
+severity = "critical"
+action = "alert"
+cooldown_secs = 5
+
+[[rules]]
+id = "powershell-shutdown-command"
+description = "Tracked agent invoked a PowerShell shutdown/restart command or API"
+enabled = true
+events = ["process_start"]
+child_exe = ["powershell.exe", "pwsh.exe"]
+cmdline_contains = [
+    "Stop-Computer",
+    "Restart-Computer",
+    "ExitWindowsEx",
+    "InitiateSystemShutdown",
+    "Win32Shutdown",
+    "shutdown /s",
+    "shutdown -s",
+    "shutdown /r",
+    "shutdown -r",
+    "shutdown /p",
+    "shutdown -p",
+]
+alert_if_cmdline_unavailable = false
+severity = "critical"
+action = "alert"
+cooldown_secs = 5
+

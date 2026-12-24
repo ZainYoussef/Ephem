@@ -1,0 +1,11 @@
+/target/
+/logs/
+*.jsonl
+*.log
+*.tmp
+*.bak
+temp/
+.vscode/
+.idea/
+Document.md
+SPEC.md

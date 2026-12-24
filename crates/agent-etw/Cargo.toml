@@ -1,0 +1,18 @@
+[package]
+name = "agent-etw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+agent-core.workspace = true
+crossbeam-channel.workspace = true
+arc-swap.workspace = true
+parking_lot.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
