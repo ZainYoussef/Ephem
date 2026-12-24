@@ -34,7 +34,6 @@ jobs:
           Copy-Item target\release\ephem.exe dist\ephem.exe
           Copy-Item rules.toml dist\rules.toml
           Copy-Item README.md dist\README.md
-          Copy-Item SPEC.md dist\SPEC.md
           New-Item -ItemType Directory -Force -Path dist\scripts | Out-Null
           Copy-Item scripts\self_test_agent.py dist\scripts\self_test_agent.py
           Compress-Archive -Path dist\* -DestinationPath "ephem-$tag-windows-x64.zip" -Force
