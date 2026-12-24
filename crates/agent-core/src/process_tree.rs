@@ -401,7 +401,7 @@ impl ProcessTreeTracker {
             .filter(|n| n.session_id == session_id && n.live)
             .map(|n| (n.depth, ProcessKey::new(n.pid, n.start_time_100ns)))
             .collect();
-        items.sort_by(|a, b| b.0.cmp(&a.0));
+        items.sort_by_key(|a| std::cmp::Reverse(a.0));
         items.into_iter().map(|(_, k)| k).collect()
     }
 

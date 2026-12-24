@@ -35,10 +35,11 @@ pub fn prepare_event_for_export(ev: &AgentEvent, redact: bool) -> AgentEvent {
         return ev.clone();
     }
     let mut cloned = ev.clone();
-    if let EventPayload::ProcessStart { cmdline, .. } = &mut cloned.payload {
-        if let Some(cmd) = cmdline {
-            *cmd = redact_cmdline(cmd);
-        }
+    if let EventPayload::ProcessStart {
+        cmdline: Some(cmd), ..
+    } = &mut cloned.payload
+    {
+        *cmd = redact_cmdline(cmd);
     }
     cloned
 }

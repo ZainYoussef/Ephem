@@ -22,7 +22,7 @@ impl DosDeviceMap {
         }
         self.entries.retain(|(p, _)| p != &prefix);
         self.entries.push((prefix, drive));
-        self.entries.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+        self.entries.sort_by_key(|a| std::cmp::Reverse(a.0.len()));
     }
 
     pub fn resolve(&self, raw: &str) -> Option<String> {

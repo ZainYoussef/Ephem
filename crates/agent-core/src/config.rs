@@ -51,23 +51,19 @@ pub enum ConfigError {
     Validation(String),
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PanicAction {
+    #[default]
     FreezeAll,
     KillAll,
 }
 
-impl Default for PanicAction {
-    fn default() -> Self {
-        PanicAction::FreezeAll
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum RuleAction {
     Log,
+    #[default]
     Alert,
     SuspendTree,
     KillTree,
@@ -90,12 +86,6 @@ impl RuleAction {
             self,
             RuleAction::SuspendTree | RuleAction::KillTree | RuleAction::CutNetworkAndAlert
         )
-    }
-}
-
-impl Default for RuleAction {
-    fn default() -> Self {
-        RuleAction::Alert
     }
 }
 

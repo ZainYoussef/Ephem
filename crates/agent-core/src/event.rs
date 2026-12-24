@@ -416,6 +416,7 @@ pub struct AgentEvent {
 }
 
 impl AgentEvent {
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         id: u64,
         timestamp_100ns: u64,
