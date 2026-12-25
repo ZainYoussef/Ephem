@@ -30,6 +30,11 @@
 
 > **النطاق:** Ephem أداة مراقبة واستجابة تعمل في مساحة المستخدم (user-space) باستخدام ETW وWFP الديناميكي—وليس برنامج مكافحة فيروسات أو EDR أو بروكسي لفك تشفير TLS. يراقب الأحداث بعد أن يصدرها Windows ويتيح لك إيقاف أي ضرر لاحق بسرعة.
 
+<p align="center">
+  <img src="assets/demo.gif" width="900" alt="Ephem Timeline Viewer Demo" /><br />
+  <sub>عرض توضيحي محاكى: <code>self_test_agent.py</code> &larr; تنبيه <code>.env</code> &larr; تجميد <code>Ctrl+Alt+Shift+K</code> &larr; قطع واستعادة شبكة WFP الديناميكية</sub>
+</p>
+
 ---
 
 ## لماذا Ephem؟

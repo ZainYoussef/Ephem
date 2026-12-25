@@ -28,6 +28,11 @@
 
 > **说明：** Ephem 是基于 ETW 与动态 WFP 的用户态监控与响应工具，并非内核微过滤驱动、杀毒软件/EDR 或 TLS 解密代理。它在 Windows 发出事件后进行观测，并帮助你快速阻止后续风险操作。
 
+<p align="center">
+  <img src="assets/demo.gif" width="900" alt="Ephem Timeline Viewer Demo" /><br />
+  <sub>模拟界面演示：<code>self_test_agent.py</code> &rarr; <code>.env</code> 告警 &rarr; <code>Ctrl+Alt+Shift+K</code> 冻结 &rarr; 动态 WFP 断网与恢复</sub>
+</p>
+
 ---
 
 ## 为什么选择 Ephem？
