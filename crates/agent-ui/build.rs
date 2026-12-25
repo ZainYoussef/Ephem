@@ -24,6 +24,12 @@ fn main() {
                 println!("cargo:rerun-if-changed={}", icon_path.display());
                 let mut res = winresource::WindowsResource::new();
                 res.set_icon(&icon_path.to_string_lossy());
+                res.set("ProductName", "Ephem");
+                res.set(
+                    "FileDescription",
+                    "Ephem — Windows AI Agent Monitor & Panic Switch",
+                );
+                res.set("LegalCopyright", "MIT OR Apache-2.0 — Ephem Contributors");
                 res.compile()
                     .expect("failed to compile Windows icon resource for ephem.exe");
             }

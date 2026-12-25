@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/ZainYoussef/Ephem/releases/latest">⬇ تنزيل أحدث إصدار (<code>ephem.exe</code>)</a></strong> · لا يحتاج إلى تثبيت · شغّله كمسؤول (Administrator) · <code>v0.1</code>
+  <strong><a href="https://github.com/ZainYoussef/Ephem/releases/latest">⬇ تنزيل أحدث إصدار (<code>ephem.exe</code>)</a></strong> · لا يحتاج إلى تثبيت · شغّله كمسؤول (Administrator) · <code>v0.1.1</code>
 </p>
 
 <div dir="rtl">
@@ -202,9 +202,17 @@ cargo run -p agent-ui --features "console,no-manifest" -- --cli --rules rules.to
 
 يبقى `scripts/self_test_agent.py` (وملف `.ps1`) في المستودع لأغراض التطوير فقط، لاختبار **Freeze / Resume / Kill Tree** و`--spawn-storm` و**قطع/استعادة شبكة WFP** على عملية `python.exe` منفصلة.
 
+## سياسة توقيع الشفرة (Code Signing Policy)
+
+**الحالة:** بانتظار موافقة [SignPath Foundation](https://signpath.org/)؛ الإصدارات الحالية (`v0.1.1`) غير موقّعة. بعد الموافقة، سيُقدَّم التوقيع المجاني عبر [SignPath.io](https://signpath.io/) بشهادة من [SignPath Foundation](https://signpath.org/).
+
+- **البناء والإصدار:** تُبنى الملفات التنفيذية تلقائيًا على GitHub Actions (`windows-latest`) من الوسوم المعلَّمة في `ZainYoussef/Ephem`.
+- **الموافقة:** يراجع المشرف الوحيد ([ZainYoussef](https://github.com/ZainYoussef)، مع تفعيل المصادقة الثنائية MFA) التغييرات ويوافق يدويًا على طلبات التوقيع.
+- **الخصوصية:** يعمل Ephem محليًا بالكامل ولا يجمع أو يرسل أي بيانات مستخدم أو قياسات.
+
 ## الترخيص
 
-مرخّص بشكل مزدوج بموجب **MIT OR Apache-2.0**.
+مرخّص بشكل مزدوج بموجب **MIT OR Apache-2.0**. راجع [LICENSE-MIT](LICENSE-MIT) و[LICENSE-APACHE](LICENSE-APACHE).
 
 </div>
 

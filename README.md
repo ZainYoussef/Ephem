@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/ZainYoussef/Ephem/releases/latest">⬇ Download Latest Release (<code>ephem.exe</code>)</a></strong> · No installer required · Run as Administrator · <code>v0.1</code>
+  <strong><a href="https://github.com/ZainYoussef/Ephem/releases/latest">⬇ Download Latest Release (<code>ephem.exe</code>)</a></strong> · No installer required · Run as Administrator · <code>v0.1.1</code>
 </p>
 
 > **Scope:** Ephem is a user-space monitor and response tool built on ETW and dynamic WFP—not a kernel minifilter, antivirus/EDR, or TLS proxy. It observes events after Windows emits them and lets you stop follow-up damage fast.
@@ -196,10 +196,10 @@ cargo run -p agent-ui --features "console,no-manifest" -- --cli --rules rules.to
 
 ## Code Signing Policy
 
-Free code signing is provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+**Status:** Pending [SignPath Foundation](https://signpath.org/) approval; current releases (`v0.1.1`) are unsigned. Once approved, free code signing will be provided by [SignPath.io](https://signpath.io/) with a certificate from [SignPath Foundation](https://signpath.org/).
 
-- **Build & release:** Release binaries are built reproducibly on GitHub Actions (`windows-latest`) from tagged commits on `ZainYoussef/Ephem`.
-- **Approval:** Maintainers ([ZainYoussef](https://github.com/ZainYoussef)) review all changes before tagging and approving signed releases.
+- **Build & release:** Release binaries are built automatically on GitHub Actions (`windows-latest`) from tagged commits on `ZainYoussef/Ephem`.
+- **Approval:** Sole maintainer ([ZainYoussef](https://github.com/ZainYoussef), with MFA enabled on GitHub and SignPath) reviews changes before tagging and manually approves signing requests.
 - **Privacy:** Ephem operates locally on your machine and does not collect or transmit any user data or telemetry.
 
 ## License

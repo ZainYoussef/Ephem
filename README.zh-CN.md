@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/ZainYoussef/Ephem/releases/latest">⬇ 下载最新版本 (<code>ephem.exe</code>)</a></strong> · 无需安装 · 以管理员身份运行 · <code>v0.1</code>
+  <strong><a href="https://github.com/ZainYoussef/Ephem/releases/latest">⬇ 下载最新版本 (<code>ephem.exe</code>)</a></strong> · 无需安装 · 以管理员身份运行 · <code>v0.1.1</code>
 </p>
 
 > **说明：** Ephem 是基于 ETW 与动态 WFP 的用户态监控与响应工具，并非内核微过滤驱动、杀毒软件/EDR 或 TLS 解密代理。它在 Windows 发出事件后进行观测，并帮助你快速阻止后续风险操作。
@@ -192,7 +192,15 @@ cargo run -p agent-ui --features "console,no-manifest" -- --cli --rules rules.to
 
 仓库中保留的 `scripts/self_test_agent.py`（及 `.ps1`）仅供开发者在独立的 `python.exe` 进程上测试 **Freeze / Resume / Kill Tree**、`--spawn-storm` 与 **WFP 断网/恢复**。
 
+## 代码签名策略 (Code Signing Policy)
+
+**状态：** 正在等待 [SignPath Foundation](https://signpath.org/) 审核；当前版本（`v0.1.1`）尚未签名。获批后将由 [SignPath.io](https://signpath.io/) 提供免费代码签名（证书由 [SignPath Foundation](https://signpath.org/) 签发）。
+
+- **构建与发布：** 发布二进制文件由 GitHub Actions（`windows-latest`）基于 `ZainYoussef/Ephem` 的标签提交自动构建。
+- **审批：** 唯一维护者（[ZainYoussef](https://github.com/ZainYoussef)，已在 GitHub 与 SignPath 启用 MFA）在打标签前审查更改并手动批准签名请求。
+- **隐私：** Ephem 完全在本地运行，不收集或传输任何用户数据或遥测信息。
+
 ## 许可证
 
-采用 **MIT OR Apache-2.0** 双重许可。
+采用 **MIT OR Apache-2.0** 双重许可。详见 [LICENSE-MIT](LICENSE-MIT) 与 [LICENSE-APACHE](LICENSE-APACHE)。
 
