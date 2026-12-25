@@ -192,12 +192,11 @@ cargo run -p agent-ui --features "console,no-manifest" -- --cli --rules rules.to
 
 儲存庫中保留的 `scripts/self_test_agent.py`（及 `.ps1`）僅供開發者於獨立的 `python.exe` 處理程序上測試 **Freeze / Resume / Kill Tree**、`--spawn-storm` 與 **WFP 斷網/恢復**。
 
-## 程式碼簽署政策 (Code Signing Policy)
+## 建置與完整性驗證
 
-**狀態：** 正在等待 [SignPath Foundation](https://signpath.org/) 審核；目前版本（`v0.1.1`）尚未簽署。核准後將由 [SignPath.io](https://signpath.io/) 提供免費程式碼簽署（憑證由 [SignPath Foundation](https://signpath.org/) 簽發）。
-
+- **狀態：** 目前版本尚未簽署；請使用每個 GitHub Release 隨附的 `SHA256SUMS.txt` 驗證下載檔案。
 - **建置與發佈：** 發佈執行檔由 GitHub Actions（`windows-latest`）依據 `ZainYoussef/Ephem` 的標籤提交自動建置。
-- **核准：** 唯一維護者（[ZainYoussef](https://github.com/ZainYoussef)，已於 GitHub 與 SignPath 啟用 MFA）於建立標籤前審查變更並手動核准簽署請求。
+- **核准：** 唯一維護者（[ZainYoussef](https://github.com/ZainYoussef)，已於 GitHub 啟用 MFA）於建立標籤發佈前審查所有變更。
 - **隱私：** Ephem 完全於本機執行，不會蒐集或傳送任何使用者資料或遙測資訊。
 
 ## 授權條款

@@ -194,12 +194,11 @@ cargo run -p agent-ui --features "console,no-manifest" -- --cli --rules rules.to
 
 `scripts/self_test_agent.py` (and `.ps1`) remain in the repo strictly for developer testing of **Freeze / Resume / Kill Tree**, `--spawn-storm`, and **WFP network cut / restore** against a disposable `python.exe` process.
 
-## Code Signing Policy
+## Build & Integrity
 
-**Status:** Pending [SignPath Foundation](https://signpath.org/) approval; current releases (`v0.1.1`) are unsigned. Once approved, free code signing will be provided by [SignPath.io](https://signpath.io/) with a certificate from [SignPath Foundation](https://signpath.org/).
-
+- **Status:** Current releases are unsigned; verify downloads with `SHA256SUMS.txt` attached to each GitHub Release.
 - **Build & release:** Release binaries are built automatically on GitHub Actions (`windows-latest`) from tagged commits on `ZainYoussef/Ephem`.
-- **Approval:** Sole maintainer ([ZainYoussef](https://github.com/ZainYoussef), with MFA enabled on GitHub and SignPath) reviews changes before tagging and manually approves signing requests.
+- **Approval:** Sole maintainer ([ZainYoussef](https://github.com/ZainYoussef), with MFA enabled on GitHub) reviews changes before tagging releases.
 - **Privacy:** Ephem operates locally on your machine and does not collect or transmit any user data or telemetry.
 
 ## License
