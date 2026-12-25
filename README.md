@@ -28,8 +28,10 @@
 
 > **Scope:** Ephem is a user-space monitor and response tool built on ETW and dynamic WFP—not a kernel minifilter, antivirus/EDR, or TLS proxy. It observes events after Windows emits them and lets you stop follow-up damage fast.
 
-<!-- TODO: Replace with your screenshot or 20s demo GIF (self_test_agent.py → .env alert → Ctrl+Alt+Shift+K → WFP restore) -->
-<!-- ![Ephem Timeline Viewer](docs/demo.gif) -->
+<p align="center">
+  <img src="assets/demo.gif" width="900" alt="Ephem Timeline Viewer Demo" /><br />
+  <sub>Simulated UI walkthrough: <code>self_test_agent.py</code> &rarr; <code>.env</code> alert &rarr; <code>Ctrl+Alt+Shift+K</code> freeze &rarr; dynamic WFP cut &amp; restore</sub>
+</p>
 
 ---
 
